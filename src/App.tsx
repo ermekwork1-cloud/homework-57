@@ -5,7 +5,9 @@ import type {User} from "./types.ts";
 import Users from "./components/Users/Users.tsx";
 
 const App = () => {
-    const [users, setUsers] = useState<User[]>([])
+    const [users, setUsers] = useState<User[]>([
+
+    ])
 
     const addUser = (newUser: User) => {
         setUsers(prevState => [...prevState, newUser])

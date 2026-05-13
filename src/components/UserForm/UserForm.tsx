@@ -1,5 +1,6 @@
 import type {Role, User, UserMutation,} from "../../types.ts";
 import {type ChangeEvent, type SubmitEvent, useState} from "react";
+import {toast} from "react-toastify";
 
 interface Props {
     onSubmit: (user: User) => void
@@ -16,6 +17,11 @@ const UserForm = ({onSubmit}: Props) => {
     const onFormSubmit = (event: SubmitEvent) => {
         event.preventDefault();
 
+        if (!userForm.name || !userForm.email) {
+            toast.error("Please fill all the required fields");
+            return;
+        }
+
         const newUser: User = {
             id: crypto.randomUUID(),
             ...userForm,
@@ -23,6 +29,14 @@ const UserForm = ({onSubmit}: Props) => {
         }
 
         onSubmit(newUser);
+
+        setUserForm({
+            name: '',
+            email: '',
+            isActive: false,
+            role: ''
+        })
+        toast.success("Successfully created");
     }
 
     const onChangeHandler = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -51,6 +65,7 @@ const UserForm = ({onSubmit}: Props) => {
                     placeholder='Введите имя'
                     value={userForm.name}
                     onChange={onChangeHandler}
+                    required
                 />
             </div>
             <div className='form-group'>
@@ -63,9 +78,10 @@ const UserForm = ({onSubmit}: Props) => {
                     placeholder='Введите почту'
                     value={userForm.email}
                     onChange={onChangeHandler}
+                    required
                 />
             </div>
-            <div className="form-check">
+            <div className="form-check mt-2 mb-2">
                 <input
                     className="form-check-input"
                     type="checkbox"
@@ -84,7 +100,7 @@ const UserForm = ({onSubmit}: Props) => {
                     value={userForm.role}
                     name="role"
                 >
-                    <option value='Выберите роль' disabled>Выберите роль</option>
+                    <option value='' disabled>Выберите роль</option>
                     <option value='Пользователь'>Пользователь</option>
                     <option value='Редактор'>Редактор</option>
                     <option value='Админ'>Админ</option>

@@ -8,14 +8,22 @@ interface Props {
 const Users = ({users}: Props) => {
     return (
         <div>
-            <h2 className='text-center'>Список пользователей</h2>
-
-            {users.map(user => (
-                <UserItem
-                    key={user.id}
-                    user={user}
-                />
-            ))}
+            <h2 className='text-center mb-3'>
+                Список пользователей
+            </h2>
+            {users.length === 0 ? (
+                <h3 className='text-center'>
+                    Пользователей нет<br/>
+                    Пройдите авторизацию
+                </h3>
+            ) : (
+                users.map(user => (
+                    <UserItem
+                        key={user.id}
+                        user={user}
+                    />
+                ))
+            )}
         </div>
     );
 };

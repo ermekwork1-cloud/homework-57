@@ -13,7 +13,7 @@ const UserItem = ({user}: Props) => {
                 Статус:{user.isActive ? ' Активен' : ' Не активен'}
             </p>
             <p>
-                Роль: {user.role}
+                Роль: {user.role || 'Пользователь'}
             </p>
         </div>
     );
