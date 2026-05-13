@@ -15,12 +15,12 @@ const App = () => {
     return (
         <div className="container">
             <div className='row'>
-                <div className='col-4 border border-info border-2 p-3'>
+                <div className='col-4 border border-warning-subtle border-3 p-3'>
                     <UserForm
                         onSubmit={addUser}
                     />
                 </div>
-                <div className='col-7 border border-info border-2 p-3 ms-3'>
+                <div className='col-7 border border-warning-subtle border-3 p-3 ms-3'>
                     <Users
                         users={users}
                     />
